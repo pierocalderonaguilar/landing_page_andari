@@ -69,6 +69,24 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-surface text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+}
+
+@layer utilities {
+  /* Líneas diagonales sutiles del hero, sobre el gradiente. */
+  .hero-lines {
+    background-image: repeating-linear-gradient(
+      115deg,
+      rgb(255 255 255 / 0.6) 0px,
+      rgb(255 255 255 / 0.6) 1px,
+      transparent 1px,
+      transparent 180px
+    );
   }
 }

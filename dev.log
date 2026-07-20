@@ -1,0 +1,14 @@
+
+> andari-landing@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 3s
+ ○ Compiling / ...
+ ✓ Compiled / in 15s (1456 modules)
+ GET / 200 in 16828ms
+ ✓ Compiled in 2.2s (697 modules)
+[?25h
