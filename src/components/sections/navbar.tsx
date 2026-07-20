@@ -13,6 +13,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { site } from "@/content/site";
+import { useAnalytics } from "@/hooks/use-analytics";
 import { cn } from "@/lib/utils";
 
 function Logo({ className }: { className?: string }) {
@@ -26,6 +27,10 @@ function Logo({ className }: { className?: string }) {
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
+  const { trackEvent } = useAnalytics();
+
+  const trackNavbarCta = () =>
+    trackEvent("cta_navbar_click", "cta", site.nav.cta.label);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 80);
@@ -82,7 +87,9 @@ export function Navbar() {
                 : "bg-white text-ink hover:bg-white/90",
             )}
           >
-            <a href={site.nav.cta.href}>{site.nav.cta.label}</a>
+            <a href={site.nav.cta.href} onClick={trackNavbarCta}>
+              {site.nav.cta.label}
+            </a>
           </Button>
 
           {/* Menú móvil */}
@@ -122,7 +129,9 @@ export function Navbar() {
                     asChild
                     className="mt-4 w-full rounded-full bg-brand-500 text-white hover:bg-brand-600"
                   >
-                    <a href={site.nav.cta.href}>{site.nav.cta.label}</a>
+                    <a href={site.nav.cta.href} onClick={trackNavbarCta}>
+                      {site.nav.cta.label}
+                    </a>
                   </Button>
                 </SheetClose>
               </div>

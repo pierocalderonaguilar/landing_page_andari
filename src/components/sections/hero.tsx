@@ -6,10 +6,12 @@ import { ArrowUpRight } from "lucide-react";
 import { GradientMesh } from "@/components/shared/gradient-mesh";
 import { Button } from "@/components/ui/button";
 import { site } from "@/content/site";
+import { useAnalytics } from "@/hooks/use-analytics";
 import { fadeUp, staggerContainer } from "@/lib/motion";
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
+  const { trackEvent } = useAnalytics();
 
   const container = shouldReduceMotion ? undefined : staggerContainer;
   const item = shouldReduceMotion ? undefined : fadeUp;
@@ -55,7 +57,12 @@ export function Hero() {
               size="lg"
               className="rounded-full bg-white text-ink hover:bg-white/90"
             >
-              <a href={site.hero.primaryCta.href}>
+              <a
+                href={site.hero.primaryCta.href}
+                onClick={() =>
+                  trackEvent("cta_hero_click", "cta", site.hero.primaryCta.label)
+                }
+              >
                 {site.hero.primaryCta.label}
                 <ArrowUpRight className="ml-2 size-4" />
               </a>
